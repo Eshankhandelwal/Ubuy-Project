@@ -1,0 +1,188 @@
+:root{
+  --accent: #FFA800;         /* Orange from screenshots */
+  --accent-hover: #ff9800;
+  --inactive-bg: #EDEDED;    /* Grey for inactive segmented tab */
+  --inactive-text: #B7B7B7;  /* Lighter text in inactive tab */
+  --ghost-blue: #EAF1FF;     /* Bluish email fill (Login) */
+  --ghost: #F7F7F7;          /* Neutral fill */
+  --border: #E5E5E5;
+  --text-muted: #6F6F6F;
+  --radius: 12px;
+  --radius-sm: 10px;
+
+  /* Sizes tuned to screenshot */
+  --input-height: 48px;
+  --button-height: 50px;
+  --toggle-font: 14px;
+  --link-font: 12px;
+  --social-font: 16px;
+}
+
+body{
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Top segmented tabs */
+.tab-switch{
+  background: var(--inactive-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.tab-btn{
+  border: 0;
+  padding: .9rem 1rem;
+  font-weight: 600;
+  color: var(--inactive-text);
+  background: transparent;
+}
+.tab-btn.active{
+  background: var(--accent);
+  color: #161616;
+}
+
+/* Card/panel */
+.panel{
+  border-radius: var(--radius);
+}
+
+/* Inputs */
+.input-ghost{
+  background: var(--ghost);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: .7rem .9rem;
+  min-height: var(--input-height);
+}
+.input-ghost::placeholder{ color: #b3b3b3; }
+
+/* Bluish fill for login email */
+.input-ghost--blue{
+  background: var(--ghost-blue);
+}
+
+/* Label toggle (Password / OTP) styled like screenshot */
+.label-toggle{
+  display: inline-flex;
+  background: var(--inactive-bg);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.toggle-btn{
+  border: 0;
+  padding: .6rem .9rem;
+  font-weight: 600;
+  font-size: var(--toggle-font);
+  color: #8A8A8A;
+  background: transparent;
+  min-width: 120px;
+  line-height: 1.25;
+}
+.toggle-btn + .toggle-btn{
+  border-left: 1px solid var(--border); /* divider */
+}
+.toggle-btn.active{
+  background: var(--accent);
+  color: #111;
+}
+
+/* Stacked layout spacing */
+.toggle-section .input-holder { margin-top: 12px; }
+
+/* Eye button */
+.btn-ghost{
+  background: var(--ghost);
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: #8c8c8c;
+}
+
+/* Links like screenshot */
+.link-muted{
+  color: var(--text-muted);
+  text-decoration: underline;
+  font-size: var(--link-font);
+}
+
+/* Accent buttons */
+.btn-accent{
+  background: var(--accent);
+  color: #161616;
+  border-radius: var(--radius-sm);
+  padding: .5rem 1rem;
+  border: 0;
+  min-height: var(--button-height);
+  font-weight: 600;
+}
+.btn-accent:hover{ background: var(--accent-hover); }
+
+/* Social row with border */
+.social-wrap{
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: .75rem 1rem;
+}
+.social-icons a{
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.social-icons a + a{ margin-left: .5rem; }
+.social-icons .google{ color: #EA4335; }
+.social-icons .facebook{ color: #1877F2; }
+.social-icons .apple{ color: #000; }
+.social-icons .paypal{ color: #003087; }
+.social-text{
+  font-weight: 600;
+  font-size: var(--social-font);
+}
+
+/* reCAPTCHA container */
+.captcha{ margin-top: 1rem; }
+
+/* Checkbox size like screenshot */
+.form-check-input{
+  width: 18px;
+  height: 18px;
+  margin-top: .2rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  :root {
+    --input-height: 44px;
+    --button-height: 48px;
+    --toggle-font: 13px;
+    --social-font: 14px;
+  }
+
+  .panel { border-radius: 10px; }
+  .row.g-3.align-items-start { row-gap: 0.75rem; }
+
+  /* Fill-width OTP/Password toggle, balanced segments */
+  .toggle-section .label-toggle { width: 100%; }
+  .toggle-section .label-toggle .toggle-btn {
+    flex: 1 1 50%;
+    min-width: 0;
+    text-align: center;
+    padding: .65rem .5rem;
+    font-size: var(--toggle-font);
+  }
+
+  .input-ghost { min-height: var(--input-height); }
+  .tab-btn { padding: .75rem .75rem; font-size: 14px; }
+
+  .social-wrap { padding: .6rem .75rem; }
+  .social-icons a + a { margin-left: .4rem; }
+  .social-text { line-height: 1.2; }
+}
+
+@media (min-width: 768px) {
+  .toggle-btn { min-width: 130px; }
+}
+
+@media (min-width: 992px) {
+  .toggle-btn { min-width: 140px; }
+  .social-text { font-size: 18px; }
+}

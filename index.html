@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login / Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+  <div class="container py-4 py-md-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+         <!-- login and signup buttons -->
+        <div class="tab-switch d-flex">
+          <button class="tab-btn active flex-grow-1" data-target="#loginPanel">Log In</button>
+          <button class="tab-btn flex-grow-1" data-target="#signupPanel">Sign Up</button>
+        </div>
+
+         <!-- login side -->
+        <div id="loginPanel" class="panel card border-0 shadow-sm p-3 p-md-4 mt-3">
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <input type="email" class="form-control input-ghost input-ghost--blue" id="loginEmail"
+                     value="ankit.saxena@ubuy.co.in" placeholder="Email Address *" required>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+             <!-- password and otp button for toggle -->
+            <div class="toggle-section">
+              <div class="label-toggle" data-group="loginMode">
+                <button type="button" class="toggle-btn active" data-value="password">Password</button>
+                <button type="button" class="toggle-btn" data-value="otp">OTP</button>
+              </div>
+              <div class="input-holder">
+                 <!-- Enter Password -->
+                <div class="login-input password-input">
+                  <div class="input-group">
+                    <input type="password" class="form-control input-ghost" id="loginPassword" placeholder="Password *" minlength="6" required>
+                    <button class="btn btn-ghost" type="button" data-toggle="password" data-target="#loginPassword">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                  <div class="text-end mt-2">
+                    <a href="#" class="link-muted">Forgot Your Password?</a>
+                  </div>
+                </div>
+                 <!-- Otp input -->
+                <div class="login-input otp-input d-none">
+                  <div class="input-group">
+                    <input type="text" class="form-control input-ghost" id="loginOtp" placeholder="OTP *" inputmode="numeric" minlength="4" maxlength="6">
+                  </div>
+                  <div class="text-end mt-2">
+                    <a href="#" class="link-muted">Get OTP ?</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+             <!-- login button -->
+            <div class="d-grid mt-3">
+              <button type="submit" class="btn btn-accent">Login</button>
+            </div>
+
+             <!-- login buttons of icons -->
+            <div class="social-wrap mt-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="social-icons">
+                  <a href="https://www.google.com" target="_blank" rel="noopener" aria-label="Google">
+                    <i class="bi bi-google google"></i>
+                  </a>
+                  <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+                    <i class="bi bi-facebook facebook"></i>
+                  </a>
+                  <a href="https://www.apple.com" target="_blank" rel="noopener" aria-label="Apple">
+                    <i class="bi bi-apple apple"></i>
+                  </a>
+                  <a href="https://www.paypal.com" target="_blank" rel="noopener" aria-label="PayPal">
+                    <i class="bi bi-paypal paypal"></i>
+                  </a>
+                </div>
+                <span class="social-text">Login with Social Accounts</span>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+         <!-- signup side -->
+        <div id="signupPanel" class="panel card border-0 shadow-sm p-3 p-md-4 mt-3 d-none">
+          <form id="signupForm" novalidate>
+             <!-- email -->
+            <div class="mb-3">
+              <input type="email" class="form-control input-ghost" id="signupEmail" placeholder="Email Address *" required>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+            <div class="toggle-section">
+              <div class="label-toggle" data-group="signupMode">
+                <button type="button" class="toggle-btn active" data-value="otp">OTP</button>
+                <button type="button" class="toggle-btn" data-value="password">Password</button>
+              </div>
+              <div class="input-holder">
+               <!-- otp input -->
+                <div class="signup-input otp-input">
+                  <div class="input-group">
+                    <input type="text" class="form-control input-ghost" id="signupOtp" placeholder="OTP *" inputmode="numeric" minlength="4" maxlength="6">
+                  </div>
+                  <div class="text-end mt-2">
+                    <a href="#" class="link-muted">Get OTP ?</a>
+                  </div>
+                </div>
+               <!-- password input -->
+                <div class="signup-input password-input d-none">
+                  <div class="input-group">
+                    <input type="password" class="form-control input-ghost" id="signupPassword" placeholder="Password *" minlength="6">
+                    <button class="btn btn-ghost" type="button" data-toggle="password" data-target="#signupPassword">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check my-3">
+              <input class="form-check-input rounded-3" type="checkbox" id="mailingList">
+              <label class="form-check-label text-muted" for="mailingList">
+                Join Our Mailing List– Get updates on Rollbacks, special pricing, hot new items, gift ideas and more.
+              </label>
+            </div>
+
+             <!-- captcha for sign up page -->
+            <div class="captcha mb-3">
+              <div id="captchaSignup"></div>
+            </div>
+
+            <div class="d-grid mt-2">
+              <button type="submit" class="btn btn-accent">Register</button>
+            </div>
+
+            <p class="text-muted mt-3 mb-3 small">
+              By continuing, you agree to Ubuy’s <a href="#" class="link-muted">Terms and Conditions</a>
+            </p>
+
+            <!--Icons -->
+            <div class="social-wrap">
+              <div class="d-flex align-items-center gap-3">
+                <div class="social-icons">
+                  <a href="https://www.google.com" target="_blank" rel="noopener" aria-label="Google">
+                    <i class="bi bi-google google"></i>
+                  </a>
+                  <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+                    <i class="bi bi-facebook facebook"></i>
+                  </a>
+                  <a href="https://www.apple.com" target="_blank" rel="noopener" aria-label="Apple">
+                    <i class="bi bi-apple apple"></i>
+                  </a>
+                  <a href="https://www.paypal.com" target="_blank" rel="noopener" aria-label="PayPal">
+                    <i class="bi bi-paypal paypal"></i>
+                  </a>
+                </div>
+                <span class="social-text">Login with Social Accounts</span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaApiLoad&render=explicit" async defer></script>
+  <script src="script.js"></script>
+</body>
+</html>
